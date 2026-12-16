@@ -1,0 +1,49 @@
+name: ci
+
+on:
+  push:
+  pull_request:
+
+jobs:
+  test:
+    runs-on: ubuntu-24.04
+    env:
+      ORT_VERSION: "1.32.0"
+      ORT_SHA256: bb169b7e374731730d2ae406fb39de7be4b315f413a9132efe896261c31bb503
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+          cache-dependency-path: requirements-ci.txt
+
+      - name: Install Python deps (CPU only)
+        run: pip install -r requirements-ci.txt
+
+      - name: Lint
+        run: |
+          ruff check .
+          ruff format --check .
+
+      - name: pytest (synthetic fixtures, no dataset)
+        run: python -m pytest -q
+
+      - name: Fetch ONNX Runtime C++ (CPU)
+        run: |
+          mkdir -p third_party && cd third_party
+          curl -fsSL -o ort.tgz "https://github.com/microsoft/onnxruntime/releases/download/v${ORT_VERSION}/onnxruntime-linux-x64-${ORT_VERSION}.tgz"
+          echo "${ORT_SHA256}  ort.tgz" | sha256sum -c -
+          tar xzf ort.tgz && rm ort.tgz
+
+      - name: Parity fixture (tiny random network)
+        run: python scripts/make_cpp_fixture.py --out build/fixture
+
+      - name: C++ build
+        run: |
+          cmake -S cpp -B build/cpp -DONNXRUNTIME_ROOT=$PWD/third_party/onnxruntime-linux-x64-${ORT_VERSION} -DSIPOSE_FIXTURE_DIR=$PWD/build/fixture
+          cmake --build build/cpp -j2
+
+      - name: C++ tests (gtest via ctest)
+        run: ctest --test-dir build/cpp --output-on-failure
