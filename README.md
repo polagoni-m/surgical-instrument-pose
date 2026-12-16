@@ -113,16 +113,17 @@ What the ablation shows (single seed, so read the small gaps with care; see the 
 
 * **Heatmaps vs regression** is the largest effect: mean error goes from 26.1 to 16.0 px.
 * **Multi-scale fusion** (deconv to FPN): PCK@10 goes from 46.7 % to 57.1 %, mean error from 16.0 to 14.2 px.
-* **Limb-orientation field:** it helps on both necks (deconv 16.03 to 15.35 px, FPN
-  14.21 to 13.79 px) at zero inference cost.
+* **Limb-orientation field:** it lowers the error on both necks (deconv 16.03 to 15.35 px,
+  FPN 14.21 to 13.79 px) at zero inference cost, but the FPN gain is about the size of
+  the seed-to-seed spread (see the seed check below).
 * **Sub-pixel decoding:** with the same weights it lowers mean error by 0.9-1.2 px and
   raises PCK@5 by about 50 % relative (19.7 % to 30.3 % for ours).
 * **Tip symmetry:** letting tip_a and tip_b swap changes the error by only 0.01 px
   (13.78 vs 13.79), so jaw-label confusion is not a failure mode here.
 * **Where it fails:** the per-keypoint table shows the shaft markers are hardest
   (PSM3 shaft: 28.2 px mean). The marker sits on a featureless black cylinder, so its
-  position along the shaft axis is weakly determined by appearance. The PSM3 arm is
-  worse than PSM1 throughout. The gap between mean (13.8 px) and median (7.9 px)
+  position along the shaft axis is weakly determined by appearance. The PSM3 arm has
+  higher mean error than PSM1 at the shaft, wrist and jaw base, but not at the tips. The gap between mean (13.8 px) and median (7.9 px)
   comes from a tail of gross errors (PCK@40 is 92.9 %, so about 7 % of keypoints are
   more than 40 px off).
 
@@ -212,10 +213,10 @@ $ build/cpp/sipose_cli --model models/sipose_fpn_limbs.onnx frame.png
 `sipose_bench`, end to end per call (C++ preprocessing of a **1400x986** PNG-decoded
 frame, ONNX Runtime 1.32.0 `Run`, decoding). There were 30 warmup calls, then 100
 timed calls (CPU) or 300 (CUDA) per batch size. The host was a laptop: AMD Ryzen 5
-8645HS (12 logical CPUs), RTX 4050 Laptop GPU (6 GB), under WSL2 Ubuntu 24.04. The
-GPU was idle at the start of the run. The CPU load average rose from 0.1 to 12
-during the last (INT8) runs, because other jobs share this machine, so treat those
-tails with care. Raw JSON: `results/latency/`.
+8645HS (12 logical CPUs), RTX 4050 Laptop GPU (6 GB), under WSL2 Ubuntu 24.04. Other
+jobs share this machine, and CPU load was seen to rise during the last (INT8) runs
+(observed, not recorded in the log), so treat those tails with care. Raw JSON:
+`results/latency/`; console output: `results/logs/latency.log`.
 
 | model | EP | intra-op threads | batch | p50 (ms) | p95 (ms) | p99 (ms) | frames/s | preprocess p50 | inference p50 |
 |---|---|---|---|---|---|---|---|---|---|
@@ -235,8 +236,9 @@ Full table, including batch 4 on CPU: `results/summary.md`. Observations:
 
 * On CUDA, **CPU preprocessing is 40-56 % of the end-to-end p50**. The fused
   single-pass preprocessing (bit-identical to the reference) measured 2.62 ms vs
-  2.86 ms p50 on the idle machine (batch 1, CUDA run, `fp32_refpre` row in the
-  summary), and 4.4 vs 6.6 ms in an earlier run under heavy CPU load. The bigger
+  2.86 ms preprocessing p50 (batch 1, CUDA, `fp32_refpre` row in the summary). These
+  were separate invocations and the end-to-end p50 was not lower (6.55 vs 6.33 ms), so
+  the gain is small and within run-to-run noise. The bigger
   next steps are GPU-side resize/normalise or preprocessing frames in parallel,
   since frames in a batch are currently preprocessed one after another. That is
   why batch 8 barely beats batch 4 in frames/s.
@@ -306,8 +308,7 @@ wheels installed into a local folder, with no system changes.
   crossing over would break that assumption.
 * **Fixed pixel thresholds** do not adapt to instrument scale or depth.
 * **Latency** was measured on one laptop (RTX 4050 Laptop GPU, WSL2) that other
-  jobs share. The GPU was idle during the run, but CPU load rose during the last
-  (INT8) runs. Treat the absolute numbers, and especially p99, as indicative. The
+  jobs share, and CPU load rose during the last (INT8) runs. Treat the absolute numbers, and especially p99, as indicative. The
   relative comparisons were measured back to back.
 * **Seeds:** each model was trained once (the FPN pair twice). Differences of about
   0.5 px are within seed noise.
@@ -325,5 +326,7 @@ wheels installed into a local folder, with no system changes.
 }
 ```
 Data: SurgPose, Zenodo, DOI 10.5281/zenodo.15278516, licensed CC BY 4.0. This repo
-contains no SurgPose files. Third-party code: `cpp/third_party/stb/stb_image.h`
+contains no SurgPose videos or label files; `results/plots/qualitative.png` shows a few
+downscaled SurgPose test frames with keypoint overlays (adapted, CC BY 4.0, credit as
+above). Code licence: MIT (`LICENSE`). Third-party code: `cpp/third_party/stb/stb_image.h`
 (public domain / MIT).
