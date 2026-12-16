@@ -1,22 +1,22 @@
 
-=== python deps (14:37:22Z)
+=== python deps (15:02:56Z)
 torch 2.6.0+cpu onnxruntime 1.32.0
 
-=== lint (14:37:27Z)
+=== lint (15:03:01Z)
 All checks passed!
 28 files already formatted
 
-=== pytest (14:37:27Z)
+=== pytest (15:03:01Z)
 .........................                                                [100%]
-25 passed in 15.92s
+25 passed in 12.11s
 
-=== fetch onnxruntime (CPU) (14:37:45Z)
+=== fetch onnxruntime (CPU) (15:03:15Z)
 build/ci/third_party/ort.tgz: OK
 
-=== parity fixture (14:37:52Z)
+=== parity fixture (15:03:21Z)
 fixture written to build/ci/fixture
 
-=== C++ build (14:37:57Z)
+=== C++ build (15:03:29Z)
 [ 14%] Built target sipose_core
 [ 35%] Built target sipose_engine
 [ 50%] Built target sipose_cli
@@ -25,9 +25,9 @@ fixture written to build/ci/fixture
 [ 92%] Built target sipose_bench
 [100%] Built target test_engine
 
-=== ctest (14:38:07Z)
-Internal ctest changing into directory: ~/ws/surgical-instrument-pose/build/ci/cpp
-Test project ~/ws/surgical-instrument-pose/build/ci/cpp
+=== ctest (15:03:42Z)
+Internal ctest changing into directory: ~/ws/surgical-instrument-pose/build/ci-clone/build/ci/cpp
+Test project ~/ws/surgical-instrument-pose/build/ci-clone/build/ci/cpp
       Start  1: Resize.IdentityWhenSameSize
  1/16 Test  #1: Resize.IdentityWhenSameSize .................   Passed    0.01 sec
       Start  2: Resize.ConstantStaysConstant
@@ -37,7 +37,7 @@ Test project ~/ws/surgical-instrument-pose/build/ci/cpp
       Start  4: Resize.RejectsBadImage
  4/16 Test  #4: Resize.RejectsBadImage ......................   Passed    0.00 sec
       Start  5: Normalize.LayoutAndValues
- 5/16 Test  #5: Normalize.LayoutAndValues ...................   Passed    0.00 sec
+ 5/16 Test  #5: Normalize.LayoutAndValues ...................   Passed    0.01 sec
       Start  6: Preprocess.FusedIsBitIdenticalToReference
  6/16 Test  #6: Preprocess.FusedIsBitIdenticalToReference ...   Passed    0.03 sec
       Start  7: Decode.SubpixelRecoversGaussianCentre
@@ -51,19 +51,19 @@ Test project ~/ws/surgical-instrument-pose/build/ci/cpp
       Start 11: Names.TenKeypoints
 11/16 Test #11: Names.TenKeypoints ..........................   Passed    0.00 sec
       Start 12: Parity.PreprocessMatchesPython
-12/16 Test #12: Parity.PreprocessMatchesPython ..............   Passed    0.03 sec
+12/16 Test #12: Parity.PreprocessMatchesPython ..............   Passed    0.04 sec
       Start 13: Parity.OrtHeatmapsMatchPython
-13/16 Test #13: Parity.OrtHeatmapsMatchPython ...............   Passed    0.27 sec
+13/16 Test #13: Parity.OrtHeatmapsMatchPython ...............   Passed    0.46 sec
       Start 14: Parity.DecodeMatchesPython
-14/16 Test #14: Parity.DecodeMatchesPython ..................   Passed    0.03 sec
+14/16 Test #14: Parity.DecodeMatchesPython ..................   Passed    0.07 sec
       Start 15: Engine.EndToEndBatchConsistent
-15/16 Test #15: Engine.EndToEndBatchConsistent ..............   Passed    0.48 sec
+15/16 Test #15: Engine.EndToEndBatchConsistent ..............   Passed    0.74 sec
       Start 16: Engine.MissingModelThrows
 16/16 Test #16: Engine.MissingModelThrows ...................   Passed    0.06 sec
 
 100% tests passed, 0 tests failed out of 16
 
-Total Test time (real) =   0.93 sec
+Total Test time (real) =   1.47 sec
 
-=== CI OK (14:38:08Z)
+=== CI OK (15:03:43Z)
 exit=0
