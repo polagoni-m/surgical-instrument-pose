@@ -26,7 +26,6 @@ import torch
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 from export_onnx import load  # noqa: E402
-
 from sipose.decode import decode_heatmaps, heatmap_to_input, input_to_frame  # noqa: E402
 from sipose.preprocess import IN_H, IN_W, preprocess  # noqa: E402
 from sipose.skeleton import KEYPOINT_NAMES  # noqa: E402

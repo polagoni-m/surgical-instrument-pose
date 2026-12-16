@@ -10,3 +10,4 @@ models/*.onnx
 third_party/onnxruntime*/
 *.npz
 logs/
+*.npy
