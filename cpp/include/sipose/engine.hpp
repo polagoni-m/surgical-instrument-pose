@@ -15,6 +15,7 @@ struct EngineOptions {
   Device device = Device::kCpu;
   int intra_op_threads = 0;  // 0 = ONNX Runtime default
   bool subpixel = true;
+  bool reference_preprocess = false;  // use the unfused two-pass preprocessing
 };
 
 struct StageTimes {

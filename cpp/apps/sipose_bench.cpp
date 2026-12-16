@@ -1,7 +1,7 @@
 // sipose_bench: latency benchmark of the full C++ pipeline (preprocess + ONNX Runtime + decode).
 //
 //   sipose_bench --model M.onnx --image frame.png [--device cpu|cuda] [--batches 1,8]
-//                [--warmup 20] [--iters 200] [--threads N] [--json out.json]
+//                [--warmup 20] [--iters 200] [--threads N] [--json out.json] [--reference-preprocess]
 //
 // Reports p50/p95/p99/mean of end-to-end wall time per call, per-frame throughput, and the
 // median of each stage. Warmup calls are excluded.
@@ -35,6 +35,7 @@ int main(int argc, char** argv) {
     else if (a == "--threads") opts.intra_op_threads = std::stoi(next());
     else if (a == "--json") json_path = next();
     else if (a == "--label") label = next();
+    else if (a == "--reference-preprocess") opts.reference_preprocess = true;
     else if (a == "--batches") {
       batches.clear();
       std::stringstream ss(next());
@@ -54,7 +55,8 @@ int main(int argc, char** argv) {
     std::ostringstream js;
     js << "{\"model\": \"" << label << "\", \"provider\": \"" << eng.provider() << "\", \"frame\": [" << frame.width
        << ", " << frame.height << "], \"warmup\": " << warmup << ", \"iters\": " << iters
-       << ", \"threads\": " << opts.intra_op_threads << ", \"results\": [";
+       << ", \"threads\": " << opts.intra_op_threads
+       << ", \"preprocess\": \"" << (opts.reference_preprocess ? "reference" : "fused") << "\", \"results\": [";
     std::printf("provider=%s frame=%dx%d warmup=%d iters=%d\n", eng.provider().c_str(), frame.width, frame.height, warmup, iters);
     std::printf("%6s %9s %9s %9s %9s %12s %9s %9s %9s\n", "batch", "p50_ms", "p95_ms", "p99_ms", "mean_ms", "frames_per_s",
                 "pre_p50", "inf_p50", "dec_p50");

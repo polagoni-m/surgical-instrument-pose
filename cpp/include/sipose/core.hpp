@@ -32,8 +32,13 @@ Image resize_bilinear(const Image& src, int out_w, int out_h);
 // (dst must hold 3 * kInH * kInW floats).
 void normalize_chw(const Image& img, float* dst);
 
-// Full preprocessing of one RGB frame into dst (3 * kInH * kInW floats).
+// Full preprocessing of one RGB frame into dst (3 * kInH * kInW floats). Fused single pass
+// (resize + round + table-based normalisation), bit-identical to preprocess_reference.
 void preprocess(const Image& frame, float* dst);
+
+// Straightforward two-pass version (resize_bilinear then normalize_chw), kept as the
+// readable reference and for the before/after latency comparison.
+void preprocess_reference(const Image& frame, float* dst);
 
 struct Keypoint {
   float x = 0.f;  // original-frame pixels

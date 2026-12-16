@@ -88,12 +88,71 @@ void normalize_chw(const Image& img, float* dst) {
     }
 }
 
-void preprocess(const Image& frame, float* dst) {
+void preprocess_reference(const Image& frame, float* dst) {
   if (frame.width == kInW && frame.height == kInH) {
     normalize_chw(frame, dst);
     return;
   }
   normalize_chw(resize_bilinear(frame, kInW, kInH), dst);
+}
+
+namespace {
+// 256-entry table per channel: lut[ch][v] == (v / 255 - mean) / std, computed with the same
+// float operations as normalize_chw, so the fused path is bit-identical to the reference.
+struct NormLut {
+  float v[3][256];
+  NormLut() {
+    for (int ch = 0; ch < 3; ++ch)
+      for (int i = 0; i < 256; ++i) v[ch][i] = (static_cast<float>(i) / 255.0f - kMean[ch]) / kStd[ch];
+  }
+};
+const NormLut& norm_lut() {
+  static const NormLut lut;
+  return lut;
+}
+}  // namespace
+
+void preprocess(const Image& frame, float* dst) {
+  if (frame.channels != 3 || frame.data.size() != static_cast<size_t>(frame.width) * frame.height * 3)
+    throw std::invalid_argument("preprocess: expected an RGB image");
+  const NormLut& lut = norm_lut();
+  const size_t plane = static_cast<size_t>(kInW) * kInH;
+  float* out[3] = {dst, dst + plane, dst + 2 * plane};
+  if (frame.width == kInW && frame.height == kInH) {
+    const std::uint8_t* p = frame.data.data();
+    for (size_t i = 0; i < plane; ++i, p += 3)
+      for (int ch = 0; ch < 3; ++ch) out[ch][i] = lut.v[ch][p[ch]];
+    return;
+  }
+  // Fused resize + round + normalise: same arithmetic as resize_bilinear, no uint8 image pass.
+  const Axis ax = make_axis(kInW, frame.width);
+  const Axis ay = make_axis(kInH, frame.height);
+  std::vector<int> off0(kInW), off1(kInW);
+  for (int x = 0; x < kInW; ++x) {
+    off0[x] = ax.i0[x] * 3;
+    off1[x] = ax.i1[x] * 3;
+  }
+  const size_t stride = static_cast<size_t>(frame.width) * 3;
+  for (int y = 0; y < kInH; ++y) {
+    const std::uint8_t* r0 = frame.data.data() + ay.i0[y] * stride;
+    const std::uint8_t* r1 = frame.data.data() + ay.i1[y] * stride;
+    const float wy = ay.w[y], wy0 = 1.0f - wy;
+    const size_t row = static_cast<size_t>(y) * kInW;
+    for (int x = 0; x < kInW; ++x) {
+      const float wx = ax.w[x], wx0 = 1.0f - wx;
+      const std::uint8_t* a = r0 + off0[x];
+      const std::uint8_t* b = r0 + off1[x];
+      const std::uint8_t* c = r1 + off0[x];
+      const std::uint8_t* d = r1 + off1[x];
+      for (int ch = 0; ch < 3; ++ch) {
+        const float top = static_cast<float>(a[ch]) * wx0 + static_cast<float>(b[ch]) * wx;
+        const float bot = static_cast<float>(c[ch]) * wx0 + static_cast<float>(d[ch]) * wx;
+        const float v = std::floor(top * wy0 + bot * wy + 0.5f);
+        const int q = v < 0.0f ? 0 : (v > 255.0f ? 255 : static_cast<int>(v));
+        out[ch][row + x] = lut.v[ch][q];
+      }
+    }
+  }
 }
 
 void subpixel_offset(const float* hm, int w, int h, int x, int y, float* dx, float* dy) {

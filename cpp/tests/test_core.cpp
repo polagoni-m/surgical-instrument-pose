@@ -1,6 +1,8 @@
 #include <gtest/gtest.h>
 
 #include <cmath>
+#include <cstring>
+#include <utility>
 #include <vector>
 
 #include "sipose/core.hpp"
@@ -77,6 +79,16 @@ TEST(Normalize, LayoutAndValues) {
   normalize_chw(a, x.data());
   EXPECT_NEAR(x[0], (1.0f - kMean[0]) / kStd[0], 1e-6);
   EXPECT_NEAR(x[kInW * kInH + 7], (0.0f - kMean[1]) / kStd[1], 1e-6);
+}
+
+TEST(Preprocess, FusedIsBitIdenticalToReference) {
+  for (const auto& wh : {std::pair<int, int>{1400, 986}, {kInW, kInH}, {301, 207}}) {
+    const Image a = make_image(wh.first, wh.second, 7);
+    std::vector<float> fused(3 * kInW * kInH), ref(3 * kInW * kInH);
+    preprocess(a, fused.data());
+    preprocess_reference(a, ref.data());
+    ASSERT_EQ(0, std::memcmp(fused.data(), ref.data(), fused.size() * sizeof(float))) << wh.first << "x" << wh.second;
+  }
 }
 
 TEST(Decode, SubpixelRecoversGaussianCentre) {

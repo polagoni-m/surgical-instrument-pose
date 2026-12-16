@@ -62,7 +62,12 @@ std::vector<std::vector<Keypoint>> Engine::infer(const std::vector<Image>& frame
   const size_t per = static_cast<size_t>(3) * kInH * kInW;
   auto t0 = std::chrono::steady_clock::now();
   std::vector<float> input(per * batch);
-  for (int b = 0; b < batch; ++b) preprocess(frames[b], input.data() + per * b);
+  for (int b = 0; b < batch; ++b) {
+    if (impl_->opts.reference_preprocess)
+      preprocess_reference(frames[b], input.data() + per * b);
+    else
+      preprocess(frames[b], input.data() + per * b);
+  }
   const double t_pre = ms_since(t0);
   t0 = std::chrono::steady_clock::now();
   int k = 0, h = 0, w = 0;
