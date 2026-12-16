@@ -1,0 +1,2 @@
+exported models/sipose_fpn_limbs.onnx (44.2 MiB)
+fp32_cpu {"providers": ["CPUExecutionProvider"], "heatmap_max_abs_diff": 1.7585698515176773e-06, "heatmap_mean_abs_diff": 2.06793266954719e-08, "keypoint_max_shift_input_px": 3.194566564356336e-05, "keypoint_mean_shift_input_px": 4.7813650452288325e-06}

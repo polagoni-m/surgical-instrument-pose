@@ -1,0 +1,27 @@
+{
+ "n_frames": 9,
+ "frame_size": [
+  1400,
+  986
+ ],
+ "frames": [
+  "000024_left_0100.png",
+  "000024_left_0500.png",
+  "000024_left_0900.png",
+  "000028_left_0100.png",
+  "000028_left_0500.png",
+  "000028_left_0900.png",
+  "000033_left_0100.png",
+  "000033_left_0500.png",
+  "000033_left_0900.png"
+ ],
+ "keypoint_shift_frame_px": {
+  "mean": 0.0003707736751909962,
+  "max": 0.0006183634573819511
+ },
+ "cpp_stage_ms_first_frame": {
+  "pre": 4.797,
+  "infer": 183.106,
+  "decode": 0.065
+ }
+}

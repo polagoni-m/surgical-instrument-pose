@@ -1,0 +1,2 @@
+wrote models/sipose_fpn_limbs_fp16.onnx
+wrote models/sipose_fpn_limbs_int8.onnx

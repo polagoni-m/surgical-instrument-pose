@@ -50,8 +50,8 @@ def tip_swap_invariant(pred: np.ndarray, cache) -> np.ndarray:
     """
     p = pred.copy()
     ta, tb = PART_NAMES.index("tip_a"), PART_NAMES.index("tip_b")
-    for ai in range(len(ARMS)):
-        a, b = 5 * ai + ta, 5 * ai + tb
+    for arm_i in range(len(ARMS)):
+        a, b = 5 * arm_i + ta, 5 * arm_i + tb
         both = cache.valid[:, a] & cache.valid[:, b]
         e_keep = np.linalg.norm(p[:, a] - cache.kpts[:, a], axis=-1) + np.linalg.norm(p[:, b] - cache.kpts[:, b], axis=-1)
         e_swap = np.linalg.norm(p[:, b] - cache.kpts[:, a], axis=-1) + np.linalg.norm(p[:, a] - cache.kpts[:, b], axis=-1)
