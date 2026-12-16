@@ -1,0 +1,179 @@
+{
+ "title": "SurgPose: a Dataset for Articulated Robotic Surgical Tool Pose Estimation and Tracking",
+ "doi": "10.5281/zenodo.15278516",
+ "url": "https://zenodo.org/records/15278516",
+ "license": "cc-by-4.0",
+ "access_right": "open",
+ "files": [
+  {
+   "key": "000000.zip",
+   "size": 451631173,
+   "md5": "97063b3857fd5768c93eb1551d03f064"
+  },
+  {
+   "key": "000001.zip",
+   "size": 456066851,
+   "md5": "df851684e0939b6844fc6c9935a5a16e"
+  },
+  {
+   "key": "000002.zip",
+   "size": 456857282,
+   "md5": "443daeff9342b0468fc579e9ff66fc4b"
+  },
+  {
+   "key": "000003.zip",
+   "size": 454673226,
+   "md5": "449124f708f7c383cf25930a537ba434"
+  },
+  {
+   "key": "000004.zip",
+   "size": 445818095,
+   "md5": "cc2ef4f452c4f47a7e45bd087e76e252"
+  },
+  {
+   "key": "000005.zip",
+   "size": 444914604,
+   "md5": "86d1dede180ca192a91d1ba6e3fd05ec"
+  },
+  {
+   "key": "000006.zip",
+   "size": 469159651,
+   "md5": "6dd0bb085518073cf55fc0584706448b"
+  },
+  {
+   "key": "000007.zip",
+   "size": 515453693,
+   "md5": "96069cbe5303ffda8a4f8df20884b59b"
+  },
+  {
+   "key": "000008.zip",
+   "size": 540358757,
+   "md5": "077e7b24592d15507b6034be5dba3a19"
+  },
+  {
+   "key": "000009.zip",
+   "size": 544065457,
+   "md5": "0dfdac0305c6d0d6d9383589fa17778b"
+  },
+  {
+   "key": "000010.zip",
+   "size": 539243737,
+   "md5": "f93ed54792129e77aca044ebd3884f9c"
+  },
+  {
+   "key": "000011.zip",
+   "size": 524067407,
+   "md5": "bec3dbadc4169b1be5fb86eaaa25258d"
+  },
+  {
+   "key": "000012.zip",
+   "size": 525144853,
+   "md5": "941657562083cce31853c3a535d7b8d8"
+  },
+  {
+   "key": "000013.zip",
+   "size": 512441814,
+   "md5": "5e8a01022b86e8aeb46a03f72c43ea8b"
+  },
+  {
+   "key": "000014.zip",
+   "size": 502092412,
+   "md5": "d4932e43ad510de732fdb26af6bb0e4a"
+  },
+  {
+   "key": "000015.zip",
+   "size": 497699719,
+   "md5": "b811caba274130b8477fe8eed302818f"
+  },
+  {
+   "key": "000016.zip",
+   "size": 477309952,
+   "md5": "63103b0a276480de65170c6c109f9f9b"
+  },
+  {
+   "key": "000017.zip",
+   "size": 538488909,
+   "md5": "57e5a09a48ce2344f41e9dcbd06cc3b4"
+  },
+  {
+   "key": "000018.zip",
+   "size": 542771103,
+   "md5": "8ae998e59ce3dc9f7d99d8ed02654b42"
+  },
+  {
+   "key": "000019.zip",
+   "size": 474350488,
+   "md5": "12fd497ab04b37a6a7eda329eb8e07bf"
+  },
+  {
+   "key": "000020.zip",
+   "size": 566115719,
+   "md5": "032f7fb59d114dfdd8c4efc873a0bf99"
+  },
+  {
+   "key": "000021.zip",
+   "size": 562627903,
+   "md5": "a96ddeb46cb2d036ac807d4ad3a42c95"
+  },
+  {
+   "key": "000022.zip",
+   "size": 586328462,
+   "md5": "fa6042b2e7f07b0c16f29de09d08e969"
+  },
+  {
+   "key": "000023.zip",
+   "size": 1078413063,
+   "md5": "000611472bcf59a02f85716aee208722"
+  },
+  {
+   "key": "000024.zip",
+   "size": 1191463738,
+   "md5": "105151499ffd441b88e19d1eb65f2447"
+  },
+  {
+   "key": "000025.zip",
+   "size": 1128872862,
+   "md5": "3795effe762fb6d11deeb572667e6335"
+  },
+  {
+   "key": "000026.zip",
+   "size": 1177790969,
+   "md5": "0404bfb61768d866bde15529acd8ed48"
+  },
+  {
+   "key": "000027.zip",
+   "size": 1114934235,
+   "md5": "a7d892a891a24b57cfefd85d0dbd5def"
+  },
+  {
+   "key": "000028.zip",
+   "size": 581590564,
+   "md5": "51d79fc82a8f71717ad134263ed9fc7f"
+  },
+  {
+   "key": "000029.zip",
+   "size": 574747603,
+   "md5": "9bff0845e3e181a358983b9ca994451d"
+  },
+  {
+   "key": "000030.zip",
+   "size": 1126514545,
+   "md5": "d77c103c1716094eb734ad3d3d04be3b"
+  },
+  {
+   "key": "000031.zip",
+   "size": 1174153860,
+   "md5": "eb0c79d50fa1f2ce83325b2384f01a6f"
+  },
+  {
+   "key": "000032.zip",
+   "size": 1144373572,
+   "md5": "23820c976a61f2ef069fd581f569bbfd"
+  },
+  {
+   "key": "000033.zip",
+   "size": 1130431690,
+   "md5": "486424d81d6b667bbe214834b8d69c09"
+  }
+ ]
+}
