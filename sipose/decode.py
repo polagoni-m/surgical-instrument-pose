@@ -1,6 +1,6 @@
 """Heatmap decoding and coordinate transforms.
 
-Conventions (mirrored exactly in cpp/src/decode.cpp):
+Conventions (mirrored exactly in cpp/src/core.cpp):
   * Pixel centres sit at integer coordinates (OpenCV / "half-pixel" convention).
   * Heatmap cell i covers input pixels [i*s, (i+1)*s) with s = stride, so its centre
     maps to input coordinate (i + 0.5) * s - 0.5.

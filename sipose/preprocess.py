@@ -1,6 +1,6 @@
 """Deterministic preprocessing shared by training, export checks and the C++ service.
 
-Pipeline (cpp/src/preprocess.cpp implements the identical arithmetic):
+Pipeline (cpp/src/core.cpp implements the identical arithmetic):
   1. RGB uint8 frame (H0, W0, 3)
   2. bilinear resize to (IN_H, IN_W), half-pixel centres, edge clamp, float32 math
   3. round-half-up to uint8   (this is what the training cache stores)

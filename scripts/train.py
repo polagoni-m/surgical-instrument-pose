@@ -1,4 +1,6 @@
-"""Train one configuration and evaluate the best-on-val checkpoint on the test split.
+"""Train one configuration; keep the checkpoint with the lowest validation mean error.
+
+The test split is not touched here; scripts/evaluate.py scores best.pt on it afterwards.
 
 python scripts/train.py --config configs/fpn_limbs.json --cache ~/data/surgpose/cache --out runs/fpn_limbs
 """
