@@ -1,0 +1,10 @@
+# Training / evaluation (GPU). Install torch/torchvision from the CUDA index, e.g.
+#   pip install torch==2.6.0 torchvision==0.21.0 --index-url https://download.pytorch.org/whl/cu124
+numpy
+opencv-python-headless
+pyyaml
+matplotlib
+onnx
+onnxruntime-gpu==1.32.0
+pytest
+ruff

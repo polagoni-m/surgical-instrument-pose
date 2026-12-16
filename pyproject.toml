@@ -1,0 +1,19 @@
+[project]
+name = "sipose"
+version = "0.1.0"
+description = "Surgical instrument keypoint estimation on SurgPose with an ONNX Runtime C++ inference path"
+requires-python = ">=3.10"
+
+[tool.ruff]
+line-length = 130
+target-version = "py310"
+
+[tool.ruff.lint]
+select = ["E", "F", "W", "I", "B"]
+ignore = ["E731"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+
+[tool.ruff.lint.isort]
+known-first-party = ["sipose", "build_cache", "export_onnx"]
