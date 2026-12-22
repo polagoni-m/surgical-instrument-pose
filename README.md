@@ -315,6 +315,10 @@ wheels installed into a local folder, with no system changes.
 * Research and portfolio code only: it is not validated for use on patients and must not
   guide any intervention.
 
+## Docs
+
+- [Design notes](docs/DESIGN_NOTES.md): pipeline, key equations, design choices and where each result comes from.
+
 ## Citation
 
 ```
