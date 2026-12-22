@@ -1,5 +1,9 @@
 # surgical-instrument-pose
 
+![Keypoint predictions on held-out SurgPose test sequence 30](docs/media/demo.gif)
+
+*The repo's `fpn_limbs` keypoint model on held-out SurgPose test sequence 30, left view (benchtop ex-vivo tissue, dVRK; every 8th frame, first part of the sequence): green = labelled keypoints, red = predicted 10-keypoint skeleton. Images: SurgPose dataset, Wu et al., ICRA 2025, CC BY 4.0.*
+
 2D keypoint estimation for articulated robotic surgical instruments on the public
 **SurgPose** dataset. The repo has a PyTorch model designed for the task (multi-scale
 heatmap head plus an auxiliary limb-orientation field and sub-pixel decoding),
