@@ -89,7 +89,8 @@ stride-4 outputs, so the differences come from the head, the losses and the deco
 Training: AdamW, OneCycle (max LR 1e-3), 24 epochs, batch 8, AMP. Augmentation is a
 random affine (scale and rotation +/-15 %/deg, translation +/-8 %) applied jointly to
 the image and keypoints, plus photometric jitter. There is no horizontal flip,
-because flipping swaps arm identity and jaw chirality.
+because flipping swaps arm identity and jaw chirality. In all 7 training runs, each
+image kept one fixed random augmentation for the whole run.
 Peak GPU memory is about 1.1 GB. Checkpoints are selected on validation mean error.
 
 ## Results
@@ -127,7 +128,8 @@ What the ablation shows (single seed, so read the small gaps with care; see the 
 * **Where it fails:** the per-keypoint table shows the shaft markers are hardest
   (PSM3 shaft: 28.2 px mean). The marker sits on a featureless black cylinder, so its
   position along the shaft axis is weakly determined by appearance. The PSM3 arm has
-  higher mean error than PSM1 at the shaft, wrist and jaw base, but not at the tips. The gap between mean (13.8 px) and median (7.9 px)
+  higher mean error than PSM1 at the shaft, wrist, jaw base and tip B (11.92 vs 8.54 px),
+  and lower at tip A (9.47 vs 11.65 px). The gap between mean (13.8 px) and median (7.9 px)
   comes from a tail of gross errors (PCK@40 is 92.9 %, so about 7 % of keypoints are
   more than 40 px off).
 
